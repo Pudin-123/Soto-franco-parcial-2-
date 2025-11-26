@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{% if is_edit %}Editar Alumno{% else %}Crear Alumno{% endif %}</h2>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-primary" type="submit">{% if is_edit %}Actualizar{% else %}Guardar{% endif %}</button>
+</form>
+{% endblock %}

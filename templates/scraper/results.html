@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Resultados para "{{ query }}"</h2>
+<table class="table">
+  <thead><tr><th>Título</th><th>Extracto</th></tr></thead>
+  <tbody>
+    {% for r in results %}
+      <tr>
+        <td>{{ r.title }}</td>
+        <td>{{ r.extract }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<a class="btn btn-secondary" href="{% url 'scraper_send' %}">Enviar por correo</a>
+{% endblock %}

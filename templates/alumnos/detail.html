@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-12 col-lg-8">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            {% if alumno.photo %}
+              <img src="{{ alumno.photo.url }}" alt="{{ alumno.nombre }}" class="avatar me-3" style="width:64px;height:64px;" />
+            {% else %}
+              <div class="avatar me-3" style="background-color: {{ alumno.avatar_color }};">{{ alumno.avatar_initials }}</div>
+            {% endif %}
+            <h3 class="card-title mb-0">{{ alumno.nombre }}</h3>
+          </div>
+        <div class="row">
+          <div class="col-6">
+            <p class="mb-1"><strong>Edad:</strong> {{ alumno.edad }}</p>
+            <p class="mb-1"><strong>Curso:</strong> {{ alumno.curso }}</p>
+            <p class="mb-1"><strong>Email:</strong> {{ alumno.email|default:'(sin email)' }}</p>
+          </div>
+          <div class="col-6 text-muted">
+            <p class="mb-1"><strong>Creado:</strong> {{ alumno.created_at|date:'d M Y H:i' }}</p>
+            {% if alumno.project_pdf %}
+              <p class="mb-1"><strong>Proyecto:</strong> <a class="link-light" href="{{ alumno.project_pdf.url }}" target="_blank">Descargar PDF</a></p>
+            {% else %}
+              <p class="mb-1 text-muted"><em>No hay PDF subido</em></p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-4">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h5 class="card-title">Acciones</h5>
+        <form method="post" action="{% url 'send_pdf' alumno.pk %}">
+          {% csrf_token %}
+          <div class="mb-3">
+            {% if TEACHER_EMAIL %}
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="cc_teacher" id="cc_teacher">
+                <label class="form-check-label" for="cc_teacher">Enviar copia al docente</label>
+              </div>
+              <small class="text-muted">La copia se enviará a: <strong><a href="mailto:{{ TEACHER_EMAIL }}">{{ TEACHER_EMAIL }}</a></strong></small>
+            {% else %}
+              {# No mostrar texto técnico dentro del formulario; mostrar nota discreta abajo en el card #}
+            {% endif %}
+          </div>
+          <button class="btn btn-primary w-100 mb-2" type="submit">Enviar PDF por correo</button>
+        </form>
+
+        <a class="btn btn-outline-warning w-100 mb-2" href="{% url 'edit_alumno' alumno.pk %}">Editar</a>
+
+        <form method="post" action="{% url 'delete_alumno' alumno.pk %}" onsubmit="return confirm('¿Eliminar este alumno?');">
+          {% csrf_token %}
+          <button class="btn btn-danger w-100" type="submit">Eliminar</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card bg-transparent border-0 text-muted small">
+      <div class="card-body">
+        <p>Consejo: usa el botón "Enviar PDF por correo" para enviar la ficha en formato PDF.</p>
+        {% if not TEACHER_EMAIL %}
+          <p class="mt-2"><em>No está configurado el correo del docente. Si quieres habilitar la opción de enviar copia, añade <code>TEACHER_EMAIL</code> en tu archivo de configuración.</em></p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
