@@ -20,3 +20,4 @@ python manage.py runserver
 "# Parcial-2" 
 "# Parcial-2-Soto-franco" 
 "# Parcial-2-Soto-Fanco" 
+"# Parcial-2-Soto-Fanco."
